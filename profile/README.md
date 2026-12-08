@@ -74,9 +74,38 @@ slice and dice.
 - FastAPI backend with a Svelte dashboard
 - Query tuning with indexes, rewrites and `EXPLAIN ANALYZE`
 
-### Isolation levels lab (H03)
+<details>
+<summary><b>The star schema</b></summary>
+<br />
 
-A small Dockerized MySQL setup for watching two transactions see, or not see, each other's work.
+<p align="center">
+  <img src="./diagrams/erd-schema.svg" width="100%"
+       alt="Star schema: fact_trip joined to eight dimension tables" />
+</p>
+
+</details>
+
+<details>
+<summary><b>From Parquet to warehouse</b></summary>
+<br />
+
+<p align="center">
+  <img src="./diagrams/etl-pipeline.svg" width="100%"
+       alt="ETL pipeline: extract, transform, load" />
+</p>
+
+</details>
+
+<details>
+<summary><b>Summary tables</b></summary>
+<br />
+
+<p align="center">
+  <img src="./diagrams/summary-tables.svg" width="80%"
+       alt="Columns of the materialized views mv_trip_a to mv_trip_e" />
+</p>
+
+</details>
 
 ## The team
 
