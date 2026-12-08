@@ -22,15 +22,48 @@
 Three MySQL nodes with replication and recovery that we wrote ourselves, plus a web app for
 crashing nodes on purpose.
 
-```mermaid
-flowchart LR
-  frag2["frag2<br/>months 1-6"] <--> central["central<br/>all months"] <--> frag3["frag3<br/>months 7-12"]
-```
+<p align="center">
+  <img src="./diagrams/arch.svg" width="100%"
+       alt="Three nodes: central holds all months, two fragments hold half each" />
+</p>
 
 - 300,000 NYC taxi trips, split by pickup month with a full copy on the central node
 - Lazy multi-master replication through a transactional outbox
 - All four isolation levels tested; all 27 failure runs passed and converged
 - Built with Go, MySQL 8, htmx and Docker Compose
+
+<details>
+<summary><b>How a write travels</b></summary>
+<br />
+
+<p align="center">
+  <img src="./diagrams/update-flow.svg" width="100%"
+       alt="Write and replication flowchart" />
+</p>
+
+</details>
+
+<details>
+<summary><b>Two writes at once</b></summary>
+<br />
+
+<p align="center">
+  <img src="./diagrams/conflict-sequence.svg" width="60%"
+       alt="Sequence diagram of a version tie that central wins" />
+</p>
+
+</details>
+
+<details>
+<summary><b>When a node goes down</b></summary>
+<br />
+
+<p align="center">
+  <img src="./diagrams/recovery.svg" width="100%"
+       alt="Recovery state diagram" />
+</p>
+
+</details>
 
 ### Query processing in a data warehouse (MCO1)
 
